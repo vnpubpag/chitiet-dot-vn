@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:ihtkk="http://www.nhantokhai.gdt.gov.vn/xslt" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:msxsl="urn:schemas-microsoft-com:xslt" exclude-result-prefixes="xsl xsi ihtkk ixc exsl" xmlns:exsl="http://exslt.org/common" xmlns:ixc="urn:itax-web:compat">
+<xsl:output method="html" encoding="UTF-8" omit-xml-declaration="yes" indent="yes"/><xsl:variable name="ttkthue" select="HSoThueDTu/HSoKhaiThue/TTinChung/TTinTKhaiThue"/><xsl:variable name="ttpluc" select="HSoThueDTu/HSoKhaiThue/PLuc"/><xsl:variable name="tkchinh" select="HSoThueDTu/HSoKhaiThue/CTieuTKhaiChinh"/><xsl:variable name="ttchungtb" select="TBaoThue/TTinChung"/><xsl:variable name="ttchungdk" select="DKyThue/TTinChung"/><xsl:param name="ngayKyHDDLyThue" select="$ttkthue/DLyThue/ngayKyHDDLyThue"/><xsl:param name="kyKKhai" select="$ttkthue/TKhaiThue/KyKKhaiThue/kyKKhai"/><xsl:param name="kieuKy" select="$ttkthue/TKhaiThue/KyKKhaiThue/kieuKy"/><xsl:param name="tuNgay" select="$ttkthue/TKhaiThue/KyKKhaiThue/kyKKhaiTuNgay"/><xsl:param name="denNgay" select="$ttkthue/TKhaiThue/KyKKhaiThue/kyKKhaiDenNgay"/><xsl:param name="smallcase" select="'abcdefghijklmnopqrstuvwxyzàèìòùáéíóúýâêîôûãñõäëïöüÿåæœçđøặằắậầấụờớợựừứệềếọộồốịỳủơổ'"/><xsl:param name="uppercase" select="'ABCDEFGHIJKLMNOPQRSTUVWXYZÀÈÌÒÙÁÉÍÓÚÝÂÊÎÔÛÃÑÕÄËÏÖÜŸÅÆŒÇÐØẶẰẮẬẦẤỤỜỚỢỰỪỨỆỀẾỌỘỒỐỊỲỦƠỔ'"/><xsl:variable name="ttchunghddt" select="TKhai/DLTKhai/TTChung"/><xsl:param name="kyKKhaihddt" select="$ttchunghddt/KTThue"/><xsl:param name="kieuKyhddt" select="$ttchunghddt/LKTThue"/><xsl:template name="BieuNguPhuLuc">
+		<xsl:param name="mauTKhai_"/>
+		<xsl:param name="moTaBieuMau_"/>
+		<xsl:param name="tenPL_"/>
+		<xsl:param name="ghiChuPL_"/>
+		<xsl:param name="ghiChuPL1_"/>
+		<tr>
+			<td class="align-c" colspan="3" style="width:80%">
+				<b>PHỤ LỤC</b>
+			</td>
+			<td style="width:15%" rowSpan="2">
+				<div class="bieu_mau_div">
+					<div>Mẫu số: <b>
+							<xsl:value-of select="$mauTKhai_"/>
+						</b>
+						<br/>(<i>
+							<xsl:value-of select="$moTaBieuMau_"/>
+						</i>)
+                    </div>
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<td class="bketitle" colspan="3">
+				<b>
+					<xsl:value-of select="$tenPL_"/>
+				</b>
+			</td>
+		</tr>
+		<tr>
+			<td class="align-c" colspan="3">
+				<i>
+					<xsl:value-of select="$ghiChuPL_"/>
+				</i>
+			</td>
+		</tr>
+		<tr>
+			<td class="align-c" colspan="3">
+				<i>
+					<xsl:value-of select="$ghiChuPL1_"/>
+				</i>
+			</td>
+		</tr>
+	</xsl:template><xsl:template name="tkhaiHeader_PL_01_3_GTGT_TT80">
+		<xsl:param name="mauTKhai"/>
+		<xsl:param name="moTaBieuMau"/>
+		<xsl:param name="tKhai"/>
+		<xsl:param name="tenPL"/>
+		<xsl:param name="ghiChuPL"/>
+		<div class="header_div">
+			<table>
+				<xsl:call-template name="BieuNguPhuLuc">
+					<xsl:with-param name="mauTKhai_" select="$mauTKhai"/>
+					<xsl:with-param name="moTaBieuMau_" select="$moTaBieuMau"/>
+					<xsl:with-param name="tenPL_" select="$tenPL"/>
+					<xsl:with-param name="ghiChuPL_" select="$ghiChuPL"/>
+				</xsl:call-template>
+				<tr>
+					<td class="align-c">
+						<b>[01]</b> Kỳ tính thuế: <xsl:value-of select="ihtkk:kyTinhThue($kyKKhai,$kieuKy,$ttkthue/TKhaiThue/KyKKhaiThue/kyKKhaiTuNgay,$ttkthue/TKhaiThue/KyKKhaiThue/kyKKhaiDenNgay)"/>
+					</td>
+				</tr>
+				<tr>
+					<td class="align-c">
+						<xsl:if test="$ttkthue/TKhaiThue/loaiTKhai='C'">
+							<b>[02]</b> Lần đầu: [X] <b>[03] </b>Bổ sung lần thứ: [ ]    
+                        </xsl:if>
+						<xsl:if test="$ttkthue/TKhaiThue/loaiTKhai='B'">
+							<b>[02]</b> Lần đầu: [ ] <b>[03] </b>Bổ sung lần thứ: [<xsl:value-of select="$ttkthue/TKhaiThue/soLan"/>]    
+                        </xsl:if>
+					</td>
+				</tr>
+				<tr>
+					<td>
+						<br/>
+						<table class="ttinnnt_table">
+							<tr>
+								<td colspan="3">
+									<b>[04] Tên người nộp thuế</b>: <xsl:value-of select="$ttkthue/NNT/tenNNT"/>
+								</td>
+							</tr>
+							<tr>
+								<td colspan="3">
+									<b>[05]</b> Mã số thuế: 
+									<xsl:value-of select="$ttkthue/NNT/mst"/>
+								</td>
+							</tr>
+							<tr>
+								<td colspan="3">
+									<b>[06]</b> Tổng doanh thu thực tế: 
+									<xsl:value-of select="ihtkk:formatNumber(HSoThueDTu/HSoKhaiThue/PLuc/Pluc_01_3_GTGT/ct07)"/> đồng
+								</td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</xsl:template>
+ <xsl:template name="tkhaiFooter_TT80">
+	<xsl:variable name="tkchinh" select="HSoThueDTu/HSoKhaiThue/CTieuTKhaiChinh"/>
+	<xsl:variable name="kskthue" select="HSoThueDTu/HSoKhaiThue/TTinChung/TTinTKhaiThue"/>
+
+	<br/><span>Tôi cam đoan số liệu khai trên là đúng và chịu trách nhiệm trước pháp luật về số liệu đã khai./.</span>
+	<div class="footer_div">
+		<table>
+			<tr>
+				<td width="25%">
+					<br/>
+					<b>NHÂN VIÊN ĐẠI LÝ THUẾ</b>
+				</td>
+				<td colspan="1" width="30%"/>
+				<td width="35%" class="align-c">
+				<br/>
+				<i>Ngày <xsl:value-of select="ihtkk:stringDatetime($kskthue/TKhaiThue/ngayKy,'dd')"/> tháng <xsl:value-of select="ihtkk:stringDatetime($kskthue/TKhaiThue/ngayKy,'mm')"/> năm <xsl:value-of select="ihtkk:stringDatetime($kskthue/TKhaiThue/ngayKy,'yyyy')"/></i>
+				</td>
+				
+			</tr>
+			<tr>
+				
+				<td width="20%">
+					Họ và tên: <br/> <br/>
+					Chứng chỉ hành nghề số:
+				</td>
+				<td colspan="1" width="20%">
+					<xsl:value-of select="$kskthue/DLyThue/NVienDLy/tenNVienDLyThue"/>
+					 <br/> <br/>
+					<xsl:value-of select="$kskthue/DLyThue/NVienDLy/cchiHNghe"/>
+				</td>
+				<xsl:if test="$kskthue/TKhaiThue/ngayKy ">
+					<td width="35%" class="align-c">
+					<b>NGƯỜI NỘP THUẾ hoặc  <br/> ĐẠI DIỆN HỢP PHÁP CỦA NGƯỜI NỘP THUẾ  </b>
+					<br/>
+					<i> (Chữ ký, ghi rõ họ tên; chức vụ và đóng dấu (nếu có)/Ký điện tử)</i>
+					</td>
+				</xsl:if>
+				<xsl:if test="not($kskthue/TKhaiThue/ngayKy)">
+					<td width="35%" style="text-align:center"/>
+				</xsl:if>
+			</tr>
+			<tr>
+				
+				<td width="25%"/>
+				<td colspan="1" width="30%"/>
+				<td width="35%" class="align-c"/>
+			</tr>
+			<tr>
+				
+				<td width="25%"/>
+				<td width="35%"/>
+				<td colspan="1" width="30%" class="align-c">
+				<br/>
+				<br/>					
+					<xsl:value-of select="$kskthue/TKhaiThue/nguoiKy"/>
+				</td>
+			</tr>
+		</table>
+		<br/>
+		</div>
+	</xsl:template>    
+  
+	<xsl:template match="/">
+		<xsl:variable name="tkchinh" select="HSoThueDTu/HSoKhaiThue/CTieuTKhaiChinh"/>
+		<xsl:variable name="moTaBieuMau" select="'Ban hành kèm theo Thông tư số 80/2021/TT-BTC ngày 29 tháng 9 năm 2021 của Bộ trưởng Bộ Tài chính'"/>
+		<xsl:variable name="ghiChuPL" select="'(Kèm theo tờ khai thuế giá trị gia tăng mẫu số 01/GTGT)'"/>
+	  <!-- Phụ lục 01-3/GTGT TT80 -->
+		<xsl:if test="HSoThueDTu/HSoKhaiThue/PLuc/Pluc_01_3_GTGT"/>	
+		<xsl:variable name="pl01_3" select="HSoThueDTu/HSoKhaiThue/PLuc/Pluc_01_3_GTGT"/>
+		<xsl:call-template name="tkhaiHeader_PL_01_3_GTGT_TT80">
+			<xsl:with-param name="mauTKhai" select="'01-3/GTGT'"/>
+			<xsl:with-param name="moTaBieuMau" select="$moTaBieuMau"/>
+			<xsl:with-param name="tenPL" select="'BẢNG PHÂN BỔ SỐ THUẾ GIÁ TRỊ GIA TĂNG PHẢI NỘP ĐỐI VỚI HOẠT ĐỘNG KINH DOANH XỔ SỐ ĐIỆN TOÁN'"/>
+			<xsl:with-param name="ghiChuPL" select="'(Kèm theo tờ khai thuế giá trị gia tăng mẫu số 01/GTGT)'"/>
+		</xsl:call-template>
+
+		<div class="ndungtkhai_div">
+            <div class="content">
+				<div class="align-r"><i>Đơn vị tiền: Đồng Việt Nam</i></div>
+                    <table class="tkhai_table">
+                        <tr>
+							<td class="align-c" rowspan="2"><b>STT</b></td>
+							<td class="align-c" rowspan="2"><b>Chỉ tiêu</b></td>
+							<td class="align-c" rowspan="2"><b>Mã số thuế/Mã địa điểm kinh doanh</b></td>
+							<td class="align-c" colspan="2"><b>Địa bàn hoạt động sản suất, kinh doanh</b></td>
+							<td class="align-c" rowspan="2"><b>Cơ quan thuế quản lý địa bàn nhận phân bổ</b></td>
+							<td class="align-c" rowspan="2"><b>Doanh thu bán vé thực tế theo từng tỉnh</b></td>
+							<td class="align-c" rowspan="2"><b>Tỷ lệ doanh thu bán vé thực tế theo từng tỉnh (%)</b></td>
+							<td class="align-c" rowspan="2"><b>Số thuế GTGT phải nộp cho từng tỉnh</b></td>
+						</tr>
+						<tr>
+							<td class="align-c"><b>Huyện</b></td>
+							<td class="align-c"><b>Tỉnh</b></td>
+						</tr>
+						<tr>
+							<td class="align-c"><b>[07]</b></td>
+							<td class="align-c"><b>[08]</b></td>
+							<td class="align-c"><b>[09]</b></td>
+							<td class="align-c"><b>[10]</b></td>
+							<td class="align-c"><b>[11]</b></td>
+							<td class="align-c"><b>[12]</b></td>
+							<td class="align-c"><b>[13]</b></td>
+							<td class="align-c"><b>[14]=[13]/[06]x100%</b></td>
+							<td class="align-c"><b>[15]= chỉ tiêu [40]x[14]</b></td>
+						</tr>
+						<xsl:for-each select="$pl01_3/NoiDungBangPhanBo">
+							<xsl:variable name="currentRows" select="position()"/>
+								<tr>
+							  <td class="align-c"><xsl:value-of select="$currentRows"/></td>
+							  <td class="align-l"><xsl:value-of select="ct08"/></td>
+							  <td class="align-l"><xsl:value-of select="ct09"/></td>
+							  <td class="align-l"><xsl:value-of select="ct10_huyen_ten"/></td>
+							  <td class="align-l"><xsl:value-of select="ct11_tinh_ten"/></td>
+							  <td class="align-l"><xsl:value-of select="ct12_cqt_ten"/></td>
+							  <td class="align-r"><xsl:value-of select="ihtkk:formatNumber(ct13)"/></td>
+							  <td class="align-r"><xsl:value-of select="ihtkk:formatNumber(ct14)"/></td>
+							  <td class="align-r"><xsl:value-of select="ihtkk:formatNumber(ct15)"/></td>
+							  </tr>
+						</xsl:for-each>	       				 					 											
+						<tr>
+							<xsl:for-each select="$pl01_3/cong_ct16">
+								<xsl:variable name="currentRows" select="position()"/>
+								<tr>
+									<td/>
+									<td class="align-l" colspan="3"><b>Cộng theo từng tỉnh ∑[16] </b></td>
+									<td class="align-l"><xsl:value-of select="ct16_tinh_ten"/></td>
+									<td/>
+									<td/>
+									<td/>
+									<td class="align-r"><xsl:value-of select="ihtkk:formatNumber(ct16)"/></td>
+								</tr>
+							</xsl:for-each>	
+                        </tr>
+						<tr>
+							<td/>
+							<td class="align-l" colspan="7"><b>Cộng các tỉnh khác nơi NNT đóng trụ sở chính [17]=∑[16]</b></td>
+							<td class="align-r"><b><xsl:value-of select="ihtkk:formatNumber($pl01_3/ct17)"/></b></td>
+						</tr>
+						<tr>
+							<td/>
+							<td class="align-l" colspan="7"><b>Số thuế phải nộp cho nơi NNT đóng trụ sở chính ([18]= chỉ tiêu [40]-[17])</b></td>
+							<td class="align-r"><b><xsl:value-of select="ihtkk:formatNumber($pl01_3/ct18)"/></b></td>
+						</tr>
+					</table>
+			</div>
+
+		</div>
+		<table style="page-break-inside: avoid;width:100%">
+			<tr>
+				<td>		  
+					<div class="ghichu">   
+						<xsl:call-template name="tkhaiFooter_TT80"/>
+					</div>
+					<div id="sigDiv"/>
+				</td>
+			</tr>
+		</table>
+	</xsl:template>		
+</xsl:stylesheet>

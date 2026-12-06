@@ -8,7 +8,10 @@
     "start_url": "/?utm_source=pwa",
     "scope": "/",
     "display": "standalone",
-    "display_override": ["standalone", "minimal-ui"],
+    "display_override": [
+        "standalone",
+        "minimal-ui"
+    ],
     "background_color": "#ffffff",
     "theme_color": "#ffffff",
     "orientation": "any",
@@ -52,6 +55,19 @@
             "name": "Hướng dẫn",
             "url": "/guide/?utm_source=pwa",
             "description": "Bài hướng dẫn chi tiết"
+        }
+    ],
+    "file_handlers": [
+        {
+            "action": "/office/tax-return-viewer/",
+            "accept": {
+                "application/xml": [
+                    ".xml"
+                ],
+                "text/xml": [
+                    ".xml"
+                ]
+            }
         }
     ]
 }
